@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: mini-astrology-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: FREE_ASTROLOGY_API_KEY
+        sync: false
+      - key: FREE_ASTROLOGY_API_BASE_URL
+        value: https://json.freeastrologyapi.com
