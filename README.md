@@ -2,82 +2,206 @@
 
 A MERN stack mini astrology report application with user authentication, protected birth-details entry, and structured Vedic astrology reports powered by FreeAstrologyAPI.
 
-## Tech stack
+## Live Demo
 
-- MongoDB + Mongoose
-- Express.js
-- React + Vite
-- Node.js
+- **Frontend (Vercel):** https://client-rho-eight-53.vercel.app/
+- **Backend (Render):** Deployed and hosted on Render.
+- **Database:** MongoDB Atlas
+- **Backend Health Check:** `https://YOUR-RENDER-BACKEND-URL/api/health`
+
+## Tech Stack
+
+- **Frontend:** React.js, Vite
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB Atlas, Mongoose
+- **Authentication:** JWT, bcrypt
+- **External API:** FreeAstrologyAPI
+- **Deployment:** Vercel (Frontend), Render (Backend)
 
 ## Prerequisites
 
 - Node.js 18+
-- MongoDB running locally, or a MongoDB Atlas connection string
+- MongoDB Atlas account (for cloud database)
+- FreeAstrologyAPI API key
 
-## Setup
+## Local Setup
 
-1. Install dependencies:
+### 1. Clone the Repository
 
-   ```bash
-   npm install
-   npm install --prefix server
-   npm install --prefix client
-   ```
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd mini-astrology
+```
 
-2. Create the server environment file:
+### 2. Install Dependencies
 
-   ```bash
-   cp server/.env.example server/.env
-   ```
+```bash
+npm install
+npm install --prefix server
+npm install --prefix client
+```
 
-   On Windows Command Prompt, use:
+### 3. Configure Environment Variables
 
-   ```cmd
-   copy server\.env.example server\.env
-   ```
+Create the server environment file:
 
-3. Edit `server/.env` and set a strong `JWT_SECRET` plus your FreeAstrologyAPI key:
+```bash
+cp server/.env.example server/.env
+```
 
-   ```env
-   MONGODB_URI=mongodb://127.0.0.1:27017/mini_astrology
-   JWT_SECRET=replace-this-with-a-long-random-secret
-   FREE_ASTROLOGY_API_KEY=your-freeastrologyapi-key
-   FREE_ASTROLOGY_API_BASE_URL=https://json.freeastrologyapi.com
-   ```
+On Windows Command Prompt:
 
-   `FREE_ASTROLOGY_API_BASE_URL` is optional and defaults to the public API base URL. Never commit the real API key.
+```cmd
+copy server\.env.example server\.env
+```
 
-4. Start MongoDB locally, or update `MONGODB_URI` to your Atlas connection string.
+Configure `server/.env`:
 
-## Run locally
+```env
+MONGODB_URI=your_mongodb_atlas_connection_string
+JWT_SECRET=your_strong_random_secret
+FREE_ASTROLOGY_API_KEY=your_freeastrologyapi_key
+FREE_ASTROLOGY_API_BASE_URL=https://json.freeastrologyapi.com
+```
 
-Start both the Express API and Vite React client:
+Never commit your actual API keys, database credentials, or JWT secrets.
+
+### 4. Run the Application
+
+Start both the Express server and React client:
 
 ```bash
 npm run dev
 ```
 
+Application URLs:
+
 - Client: http://localhost:5173
 - Server: http://localhost:5000
-- Health check: http://localhost:5000/api/health
+- Health Check: http://localhost:5000/api/health
 
-You can also run each side separately:
+You can also run them separately:
 
 ```bash
 npm run server
 npm run client
 ```
 
-## Implemented scope
+## Deployment
 
-- Registration with name, email ID, and password
-- Password hashing with bcrypt
-- JWT-based login/session state
-- User persistence in MongoDB
-- Protected `/birth-details` and `/report` routes
-- Authenticated birth-details form with exact report inputs: Full Name, Date of Birth, Time of Birth, and Place of Birth
-- Server-side birth-details validation and per-user MongoDB persistence
-- FreeAstrologyAPI geocoding, timezone lookup, and Vedic planetary-position report generation
-- Structured report summary, calculation metadata, and planetary-position table
-- Graceful loading, missing-key, network, rate-limit, invalid-location, and fallback diagnostic states
-- Logout
+### Frontend Deployment – Vercel
+
+The React + Vite frontend is deployed on Vercel.
+
+Live URL: https://client-rho-eight-53.vercel.app/
+
+Configure the frontend environment variable in Vercel to point to your deployed Render backend API.
+
+```env
+VITE_API_BASE_URL=https://YOUR-RENDER-BACKEND-URL
+```
+
+Redeploy the frontend after configuring environment variables.
+
+### Backend Deployment – Render
+
+The Express.js backend is deployed on Render.
+
+Configure the following environment variables in the Render dashboard:
+
+```env
+MONGODB_URI=your_mongodb_atlas_connection_string
+JWT_SECRET=your_strong_random_secret
+FREE_ASTROLOGY_API_KEY=your_freeastrologyapi_key
+FREE_ASTROLOGY_API_BASE_URL=https://json.freeastrologyapi.com
+```
+
+Make sure the backend CORS configuration allows requests from:
+
+```text
+https://client-rho-eight-53.vercel.app
+```
+
+### Database – MongoDB Atlas
+
+MongoDB Atlas is used for cloud database hosting.
+
+- Stores registered user accounts.
+- Stores authenticated users' birth details.
+- Provides persistent cloud database access.
+- Connects to the backend through the MongoDB connection string.
+
+## Implemented Features
+
+- User registration with name, email, and password.
+- Secure password hashing using bcrypt.
+- JWT-based authentication and session management.
+- User persistence in MongoDB Atlas.
+- Protected `/birth-details` and `/report` routes.
+- Authenticated birth-details form with:
+  - Full Name
+  - Date of Birth
+  - Time of Birth
+  - Place of Birth
+- Server-side birth-details validation.
+- Per-user birth-details persistence.
+- FreeAstrologyAPI integration for:
+  - Geocoding
+  - Timezone lookup
+  - Vedic planetary-position calculations
+- Structured astrology report generation.
+- Report summary and calculation metadata.
+- Planetary-position table.
+- Graceful handling of:
+  - Loading states
+  - Missing API keys
+  - Network errors
+  - API rate limits
+  - Invalid locations
+  - Fallback diagnostic states
+- User logout functionality.
+
+## Application Workflow
+
+1. Users register or log in.
+2. Authenticated users access the protected birth-details page.
+3. Users enter their birth information.
+4. The backend validates and stores the information in MongoDB Atlas.
+5. The backend communicates with FreeAstrologyAPI to retrieve the required astrological calculations.
+6. The application generates a structured Vedic astrology report.
+7. Users can view their report through the protected report page.
+
+## Project Architecture
+
+```text
+mini-astrology/
+│
+├── client/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── server/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   ├── config/
+│   ├── .env.example
+│   └── package.json
+│
+├── package.json
+└── README.md
+```
+
+## Security
+
+- Passwords are hashed using bcrypt.
+- Protected APIs use JWT authentication.
+- Sensitive credentials are stored in environment variables.
+- External astrology API requests are handled by the backend.
+- MongoDB Atlas provides cloud database storage.
+
+---
+
+**Developed using the MERN Stack.**
